@@ -14,3 +14,7 @@ cards:
     paragraph: I was fatigued by the plethora of choice for fitness apps, most of them bloated to a tee with unimportant features and interface fanciness, losing the forest for the tree. I instead needed something which focuses on habit building. So I started building a lean app, which will be made open source.
     cta_href: ''
     cta_label: (Currently Dogfooding) View repo on GitHub
+  - title: Turning my Kindle into a Google Photo(s) album
+    paragraph: What if I could flip through my favourite vacation photos on my Kindle? So I built Protichhobi (প্রতিচ্ছবি, Bengali for reflection), an open-source KOReader plugin that syncs photos from Google Photos, renders them right inside your e-ink, e-book reader, in four distinct optimization styles and lets you browse them offline.
+    cta_href: https://github.com/musavvirahmed/protichhobi.koplugin
+    cta_label: Download from GitHub
