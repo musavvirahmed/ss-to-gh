@@ -1,10 +1,8 @@
 name: Sync bookshelf
 on:
   schedule:
-    - cron: '17 5,17 * * *'
+    - cron: '17 5 * * 1'
   workflow_dispatch:
-  push:
-    branches: [feature/bookshelf]
 permissions:
   contents: write
 concurrency:
@@ -13,7 +11,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/bookshelf'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -28,7 +26,7 @@ jobs:
       - run: python -m pip install 'Pillow>=11.3,<14'
       - run: python scripts/test_hardcover.py
       - name: Exercise the build with 102 synthetic records
-        if: github.event_name == 'push'
+        if: github.event_name == 'workflow_dispatch'
         run: |
           npm ci --ignore-scripts
           PYTHONPATH=scripts python - <<'PYTEST'
@@ -46,10 +44,6 @@ jobs:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
         run: |
           if [ -z "$HARDCOVER_TOKEN" ]; then
-            if [ "$GITHUB_EVENT_NAME" = push ]; then
-              echo "::warning::Preview verified with fixtures only. HARDCOVER_TOKEN is missing."
-              exit 0
-            fi
             echo "::error::Set the HARDCOVER_TOKEN repository secret."
             exit 1
           fi

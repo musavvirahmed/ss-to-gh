@@ -39,7 +39,7 @@ After you change slot structure in the HTML, run `npm run init-content-slots`, t
 
 ## Refreshing the bookshelf
 
-The Sync bookshelf GitHub Action runs at 05:17 and 17:17 UTC and supports
+The Sync bookshelf GitHub Action runs on Mondays at 05:17 UTC and supports
 manual runs on main. Set the repository Actions secret `HARDCOVER_TOKEN`
 from https://hardcover.app/account/api. Replace it if it expires or is revoked.
 The token belongs only in GitHub Secrets.
