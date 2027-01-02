@@ -3,7 +3,116 @@
     "title": "Econometrics For Dummies",
     "author": "Roberto Pedace",
     "url": "https://hardcover.app/books/econometrics-for-dummies",
-    "accent": "#09181e",
-    "ink": "#fcf150"
+    "accent": "#051721",
+    "ink": "#fef200",
+    "cover": "https://assets.hardcover.app/external_data/3982372/6a64f84c908eef7ded201bc1cc86ec6e47d68d26.jpeg"
+  },
+  {
+    "title": "The Art of Clear Thinking: A Stealth Fighter Pilot's Timeless Rules for Making Tough Decisions",
+    "author": "Hasard Lee",
+    "url": "https://hardcover.app/books/the-art-of-clear-thinking-a-stealth-fighter-pilots-timeless-rules-for-making-tough-decisions",
+    "finished": "2025-05-31",
+    "accent": "#fffaec",
+    "ink": "#0a396d",
+    "cover": "https://assets.hardcover.app/edition/30696492/61885108._SX98_.jpg"
+  },
+  {
+    "title": "Refactoring UI",
+    "author": "Adam Wathan, Steve Schoger",
+    "url": "https://hardcover.app/books/refactoring-ui",
+    "finished": "2024-12-13",
+    "accent": "#253640",
+    "ink": "#fbffff",
+    "cover": "https://assets.hardcover.app/external_data/28441964/d82a244276bb97845de0396bedb25a716463e7a4.jpeg"
+  },
+  {
+    "title": "Never Split the Difference: Negotiating As If Your Life Depended On It",
+    "author": "Chris Voss, Tahl Raz",
+    "url": "https://hardcover.app/books/never-split-the-difference",
+    "finished": "2024-12-13",
+    "accent": "#f6c42f",
+    "ink": "#220a00",
+    "cover": "https://assets.hardcover.app/book_mappings/7332912/45dbb1b3a1c08e2e96297a4eda626c87ddbd8da9.jpeg"
+  },
+  {
+    "title": "A Promised Land",
+    "author": "Barack Obama",
+    "url": "https://hardcover.app/books/a-promised-land",
+    "finished": "2020-12-28",
+    "accent": "#a8a8a6",
+    "ink": "#1d1e18",
+    "cover": "https://assets.hardcover.app/edition/10020004/85d0da29e0de480d6d281c7501789befb06598c4.jpeg"
+  },
+  {
+    "title": "The Argumentative Indian: Writings on Indian History, Culture and Identity",
+    "author": "Amartya Sen",
+    "url": "https://hardcover.app/books/the-argumentative-indian",
+    "finished": "2019-06-11",
+    "accent": "#fff9e7",
+    "ink": "#a12428",
+    "cover": "https://assets.hardcover.app/book_mappings/7333971/e3f4ccc83305327c81799e805743b074b2eb5a5c.jpeg"
+  },
+  {
+    "title": "Understanding Industrial Design: Principles for UX and Interaction Design",
+    "author": "Simon King, Kuen Chang",
+    "url": "https://hardcover.app/books/understanding-industrial-design",
+    "finished": "2018-06-05",
+    "accent": "#ffffff",
+    "ink": "#746f97",
+    "cover": "https://assets.hardcover.app/external_data/60298053/db434cafca27fd2c31133baed6d439d062e7dd0c.jpeg"
+  },
+  {
+    "title": "Kafka on the Shore",
+    "author": "Haruki Murakami",
+    "url": "https://hardcover.app/books/kafka-on-the-shore",
+    "finished": "2016-12-23",
+    "accent": "#d89a81",
+    "ink": "#543219",
+    "cover": "https://assets.hardcover.app/editions/31645214/7751038927873328.jpg"
+  },
+  {
+    "title": "Sprint: How to Solve Big Problems and Test New Ideas in Just Five Days",
+    "author": "Jake Knapp",
+    "url": "https://hardcover.app/books/sprint-how-to-solve-big-problems-and-test-new-ideas-in-just-five-days",
+    "finished": "2016-07-27",
+    "accent": "#15b9dc",
+    "ink": "#000000",
+    "cover": "https://assets.hardcover.app/edition/30399539/7431269-L.jpg"
+  },
+  {
+    "title": "The Psychopath Test: A Journey Through the Madness Industry",
+    "author": "Jon Ronson",
+    "url": "https://hardcover.app/books/the-psychopath-test",
+    "finished": "2015-10-31",
+    "accent": "#e6e5ea",
+    "ink": "#040205",
+    "cover": "https://assets.hardcover.app/external_data/49418274/50f372654e15adb834d69f05a79369838e33756b.jpeg"
+  },
+  {
+    "title": "Design as Art",
+    "author": "Bruno Munari",
+    "url": "https://hardcover.app/books/design-as-art",
+    "finished": "2015-09-30",
+    "accent": "#ffffff",
+    "ink": "#343233",
+    "cover": "https://assets.hardcover.app/editions/28549890/4e6b2e48-2115-40a2-b9b1-636ec315dddb.jpg"
+  },
+  {
+    "title": "The Catcher in the Rye",
+    "author": "J. D. Salinger",
+    "url": "https://hardcover.app/books/the-catcher-in-the-rye",
+    "finished": null,
+    "accent": "#e85c43",
+    "ink": "#440000",
+    "cover": "https://assets.hardcover.app/editions/20025793/2524829738512264-91YXaY-I9VS._SL1500_.jpg"
+  },
+  {
+    "title": "Flash Boys",
+    "author": "Michael Lewis",
+    "url": "https://hardcover.app/books/flash-boys",
+    "finished": null,
+    "accent": "#000018",
+    "ink": "#ef212b",
+    "cover": "https://assets.hardcover.app/edition/31671992/063de23d2a9ddeb7bc01b9210b019edf4826670c.jpeg"
   }
 ]
