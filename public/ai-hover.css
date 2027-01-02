@@ -1,0 +1,70 @@
+/* A fixed, non-interactive layer keeps the real inline link in the document flow. */
+.ai-scatter {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  background: rgb(0 0 0 / 31%);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  transition: opacity .2s ease-out, visibility 0s .23s;
+}
+.ai-scatter.active {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .29s ease-out;
+}
+.ai-scatter .focus-copy {
+  position: absolute;
+  white-space: nowrap;
+  color: var(--site-link-hover);
+  transform: translate(-50%, -50%);
+  transition: transform .21s ease-out;
+}
+.ai-scatter.active .focus-copy {
+  transform: translate(-50%, -50%) scale(1.035);
+  transition: transform .37s cubic-bezier(.2,.8,.24,1.34);
+}
+.ai-scatter .focus-copy svg {
+  position: absolute;
+  width: 106%;
+  height: 1.28em;
+  left: -3%;
+  top: calc(50% + .1em);
+  transform: translateY(-50%);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: .14em;
+}
+.ai-scatter .print {
+  position: absolute;
+  overflow: hidden;
+  opacity: 0;
+  border-radius: 6px;
+  background: white;
+  transform: translate(-50%,-50%) scale(.48);
+  transition: opacity .15s, transform .235s cubic-bezier(.47,0,.6,1);
+}
+.ai-scatter .print img { position: absolute; max-width: none; height: auto; }
+.ai-scatter.active .print {
+  opacity: 1;
+  transform: translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--angle));
+  transition: opacity .19s ease var(--delay), transform .5s cubic-bezier(.18,.83,.26,1.14) var(--delay);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-scatter { display: none; }
+}
+
+@media (min-width: 800px) {
+  [data-sqsp-text-block-content] h1 a:is([href="/ai"],[href="/ai/"]) {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  body:has(.ai-scatter.active) [data-sqsp-text-block-content] h1 a:is([href="/ai"],[href="/ai/"]),
+  body:has(.ai-scatter.active) .TextShape-node[data-shape="scribble"] { opacity: 0; }
+}

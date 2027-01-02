@@ -3,10 +3,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
 import yaml from "yaml";
-import { applyHtmlTitle, escapeAttr, escapeHtml } from "./html.mjs";
+import { applyHtmlTitle, escapeAttr, escapeHtml } from "../../public/admin/html.mjs";
+import {
+  bioParagraphs, normalizeNowBuilding, renderBio, renderNotFound, renderFooterLinks,
+  syncResumeFooterLinks, renderNowBuildingHeading, renderNowBuildingIntro, renderNowBuildingCards,
+} from "../../public/admin/render.mjs";
+export * from "../../public/admin/render.mjs";
 import { renderBookshelf } from "./bookshelf.mjs";
 
-export { applyHtmlTitle, escapeAttr, escapeHtml } from "./html.mjs";
+export { applyHtmlTitle, escapeAttr, escapeHtml } from "../../public/admin/html.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const CONTENT_FILE = path.join(ROOT, "content", "site.yaml");
@@ -24,13 +29,6 @@ export const PUBLIC = path.join(ROOT, "public");
 export const HTML_TARGETS = ["index.html", "404.html"];
 export const AI_HTML_TARGET = path.join("ai", "index.html");
 
-const HIGHLIGHT_ATTR_IDS = {
-  underline: "cb43d076-99f0-4f47-a9d4-2ecdd32e4916",
-  scribble: "770da126-29b7-44d5-88e7-3b30f5206484",
-  "underline-link": "5b2cbb39-e010-44fa-8b48-321bcb15de97",
-  "underline-link-white": "c8e4a1f2-3b5d-4e6a-9c0d-1f2a3b4c5d6e",
-};
-
 function normalizeSiteContent(data) {
   if (typeof data.avatar === "string" && data.avatar.startsWith("/")) {
     data.avatar = data.avatar.replace(/^\//, "");
@@ -45,22 +43,6 @@ function normalizeSiteContent(data) {
     }
   }
   return data;
-}
-
-export function normalizeNowBuilding(data) {
-  const cards = (data.cards ?? []).map((card) => {
-    const next = { ...card };
-    if (!next.cta_href?.trim()) {
-      delete next.cta_href;
-      delete next.cta_label;
-    }
-    return next;
-  });
-  const out = { ...data, cards };
-  if (typeof out.intro === "string" && !out.intro.trim()) {
-    delete out.intro;
-  }
-  return out;
 }
 
 export function loadSiteContent(
@@ -99,16 +81,6 @@ export function validateSiteContent(data) {
   return data;
 }
 
-function bioParagraphs(content) {
-  return content.bio.paragraphs.map((p) =>
-    typeof p === "string" ? p : p.paragraph,
-  );
-}
-
-function notFoundLines(content) {
-  return content.not_found.lines.map((l) => (typeof l === "string" ? l : l.line));
-}
-
 function validateHighlights(content) {
   if (!content.bio?.highlights?.length) return;
   const corpus = bioParagraphs(content).join("\n");
@@ -131,186 +103,6 @@ export function loadValidatedSiteContent(
   );
 }
 
-function isExternalHref(href) {
-  return String(href).startsWith("http");
-}
-
-function anchorTargetAttrs(href) {
-  return isExternalHref(href) ? ' target="_blank"' : "";
-}
-
-function renderMarkdownBold(text) {
-  return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-}
-
-/** Inline formats after links are peeled: ~~strike~~ then **bold**. */
-function renderMarkdownInlineFormats(text) {
-  const parts = [];
-  const strikeRe = /~~(.+?)~~/g;
-  let last = 0;
-  for (const match of text.matchAll(strikeRe)) {
-    if (match.index > last) {
-      parts.push(renderMarkdownBold(text.slice(last, match.index)));
-    }
-    parts.push(`<del>${renderMarkdownBold(match[1])}</del>`);
-    last = match.index + match[0].length;
-  }
-  if (last < text.length) {
-    parts.push(renderMarkdownBold(text.slice(last)));
-  }
-  return parts.join("");
-}
-
-/** Minimal markdown: **bold**, ~~strikethrough~~, and [label](url). */
-export function renderMarkdownInline(text) {
-  const parts = [];
-  const linkRe = /\[([^\]]+)\]\(([^)]+)\)/g;
-  let last = 0;
-  for (const match of text.matchAll(linkRe)) {
-    const [full, label, href] = match;
-    if (match.index > last) {
-      parts.push(renderMarkdownInlineFormats(text.slice(last, match.index)));
-    }
-    parts.push(
-      `<a href="${escapeAttr(href)}"${anchorTargetAttrs(href)}>${renderMarkdownInlineFormats(label)}</a>`,
-    );
-    last = match.index + full.length;
-  }
-  if (last < text.length) {
-    parts.push(renderMarkdownInlineFormats(text.slice(last)));
-  }
-  return parts.join("");
-}
-
-function wrapHighlightPhrase(html, phrase, spec) {
-  const idx = html.indexOf(phrase);
-  if (idx === -1) {
-    throw new Error(`highlight phrase not found in rendered bio HTML: ${JSON.stringify(phrase)}`);
-  }
-  const wrapped = renderHighlightSpan(phrase, spec);
-  return html.slice(0, idx) + wrapped + html.slice(idx + phrase.length);
-}
-
-function renderHighlightSpan(text, { style, bold, href, color }) {
-  const inner = escapeHtml(text);
-  const body = bold ? `<strong>${inner}</strong>` : inner;
-  if (href) {
-    // Linked scribble (building with AI → /ai): same TextAttribute as designOps scribble.
-    if (style === "scribble") {
-      const id = HIGHLIGHT_ATTR_IDS.scribble;
-      return `<span class="sqsrte-text-highlight" data-text-attribute-id="${id}"><span class="sqsrte-text-color--white"><a href="${escapeAttr(href)}"${anchorTargetAttrs(href)}>${body}</a></span></span>`;
-    }
-    // Linked underlines: darkAccent (say hello) vs white (Nord Security).
-    const id =
-      color === "white"
-        ? HIGHLIGHT_ATTR_IDS["underline-link-white"]
-        : HIGHLIGHT_ATTR_IDS["underline-link"];
-    return `<span class="sqsrte-text-highlight" data-text-attribute-id="${id}"><a href="${escapeAttr(href)}"${anchorTargetAttrs(href)}>${body}</a></span>`;
-  }
-  if (style === "scribble" && bold) {
-    const id = HIGHLIGHT_ATTR_IDS.scribble;
-    return `<span class="sqsrte-text-highlight" data-text-attribute-id="${id}"><span class="sqsrte-text-color--white"><strong>${inner}</strong>.</span></span>`;
-  }
-  const id = HIGHLIGHT_ATTR_IDS.underline;
-  return `<span class="sqsrte-text-highlight" data-text-attribute-id="${id}">${body}</span>`;
-}
-
-export function renderBio(content) {
-  const paragraphs = bioParagraphs(content).map((p) =>
-    p.replaceAll("{{location}}", content.location),
-  );
-
-  let combined = paragraphs
-    .map((p) => renderMarkdownInline(p))
-    .join("<br><br>");
-
-  for (const spec of content.bio.highlights ?? []) {
-    combined = wrapHighlightPhrase(combined, spec.phrase, spec);
-  }
-
-  combined = combined.replace(
-    /(<\/span>) &amp; (<span class="sqsrte-text-highlight" data-text-attribute-id="770da126)/,
-    '$1 <span class="sqsrte-text-color--white">&amp; </span>$2',
-  );
-
-  return combined;
-}
-
-export function renderNotFound(content) {
-  const { heading } = content.not_found;
-  const lines = notFoundLines(content);
-  const body = lines
-    .map(
-      (line, i) =>
-        `<p class="sqsrte-large"${i === 0 ? ' style="white-space:pre-wrap;"' : ' style="white-space:pre-wrap;"'}>${renderMarkdownInline(line)}</p>`,
-    )
-    .join("");
-  return `<h1 style="white-space:pre-wrap;">${escapeHtml(heading)}</h1>${body}`;
-}
-
-export function syncResumeFooterLinks(footerLinks, resumePdf) {
-  return footerLinks.map((link) => {
-    if (/résumé|resume/i.test(link.label)) {
-      return { ...link, href: resumePdf };
-    }
-    return link;
-  });
-}
-
-export function renderFooterLinks(links) {
-  const footerLinks = links.filter(link => link.visible !== false);
-  const gridClass =
-    footerLinks.length === 4 ? "content-footer-link" : "content-footer-link-flex";
-  const items = footerLinks
-    .map(({ label, href }) => {
-      const attrs = isExternalHref(href)
-        ? ' target="_blank" rel="noopener noreferrer"'
-        : "";
-      // PDF clicks are not pageviews; GoatCounter event (ADR-0010 Visit counter).
-      const resumeEvent = /résumé|resume/i.test(label)
-        ? ' data-goatcounter-click="resume" data-goatcounter-title="Résumé"'
-        : "";
-      return `    <h4 class="${gridClass}"><a href="${escapeAttr(href)}"${attrs}${resumeEvent}><span style="text-decoration:underline">${escapeHtml(label)}</span></a></h4>`;
-    })
-    .join("\n");
-
-  const layoutClass =
-    footerLinks.length === 4 ? "content-footer-links" : "content-footer-links content-footer-links--flex";
-
-  return `<nav id="content-footer-links" class="${layoutClass}" data-content-applied="true" aria-label="Footer">\n${items}\n  </nav>`;
-}
-
-export function renderNowBuildingHeading(nowBuilding) {
-  return escapeHtml(nowBuilding.heading);
-}
-
-export function renderNowBuildingIntro(nowBuilding) {
-  const intro = nowBuilding.intro?.trim();
-  if (!intro) return "";
-  return `<p class="now-building-intro">${renderMarkdownInline(intro)}</p>`;
-}
-
-export function renderNowBuildingCards(nowBuilding) {
-  const cards = nowBuilding.cards ?? [];
-  if (!cards.length) {
-    return `<div class="now-building-grid" data-content-applied="true"></div>`;
-  }
-  const items = cards
-    .map((card) => {
-      const cta =
-        card.cta_href && card.cta_label
-          ? `<a class="now-building-cta" href="${escapeAttr(card.cta_href)}"${anchorTargetAttrs(card.cta_href)}${isExternalHref(card.cta_href) ? ' rel="noopener noreferrer"' : ""}><span>${escapeHtml(card.cta_label)}</span></a>`
-          : "";
-      return `    <article class="now-building-card">
-      <h2 class="now-building-card-title">${renderMarkdownInline(card.title)}</h2>
-      <p class="now-building-card-p">${renderMarkdownInline(card.paragraph)}</p>
-      ${cta}
-    </article>`;
-    })
-    .join("\n");
-  return `<div class="now-building-grid" data-content-applied="true">\n${items}\n  </div>`;
-}
-
 export function replaceSlot(html, name, innerHtml) {
   const open = `<!-- content:${name} -->`;
   const close = `<!-- /content:${name} -->`;
@@ -318,7 +110,7 @@ export function replaceSlot(html, name, innerHtml) {
     throw new Error(`Missing content slot ${open} in HTML`);
   }
   const re = new RegExp(`${open}[\\s\\S]*?${close}`, "g");
-  return html.replace(re, `${open}${innerHtml}${close}`);
+  return html.replace(re, () => `${open}${innerHtml}${close}`);
 }
 
 export function replaceSlotIfPresent(html, name, innerHtml) {
@@ -382,11 +174,22 @@ export function applyContentToHtml(
   return out;
 }
 
-export function copyAdminAssets() {
-  const dest = path.join(PUBLIC, "admin");
-  fs.mkdirSync(dest, { recursive: true });
+function copyAdminAssets(root, books) {
+  const adminSource = path.join(root, "content", "admin");
+  const adminDest = path.join(root, "public", "admin");
+  fs.mkdirSync(adminDest, { recursive: true });
   for (const name of ["index.html", "config.yml"]) {
-    fs.copyFileSync(path.join(ADMIN_SOURCE, name), path.join(dest, name));
+    fs.copyFileSync(path.join(adminSource, name), path.join(adminDest, name));
+  }
+
+  if (books.length) {
+    // Populate the picker without putting CMS preferences in the generated snapshot.
+    const options = books.map(({title, url}) => ({label: title, value: url}));
+    const config = path.join(adminDest, "config.yml");
+    fs.writeFileSync(config, fs.readFileSync(config, "utf8").replace(
+      "options: [] # Hardcover titles", () => "options: " + JSON.stringify(options)));
+    fs.writeFileSync(path.join(adminDest, "catalog.json"), JSON.stringify(
+      books.map(({cover, ...book}) => book)));
   }
 }
 
@@ -415,6 +218,7 @@ export function applyContent({ root = ROOT } = {}) {
     );
   }
 
+  let books = [];
   const aiPath = path.join(publicDir, AI_HTML_TARGET);
   if (fs.existsSync(aiPath)) {
     const aiHtml = fs.readFileSync(aiPath, "utf8");
@@ -427,19 +231,14 @@ export function applyContent({ root = ROOT } = {}) {
 
     const shelfFile = path.join(root, "content", "bookshelf.json");
     if (fs.existsSync(shelfFile)) {
-      const books = JSON.parse(fs.readFileSync(shelfFile, "utf8"));
+      books = JSON.parse(fs.readFileSync(shelfFile, "utf8"));
+      const settings = yaml.parse(fs.readFileSync(path.join(root, "content", "bookshelf.yaml"), "utf8"));
       const shelfDir = path.join(publicDir, "bookshelf");
       fs.mkdirSync(shelfDir, { recursive: true });
-      fs.writeFileSync(path.join(shelfDir, "index.html"), renderBookshelf(builtAi, books));
+      fs.writeFileSync(path.join(shelfDir, "index.html"), renderBookshelf(builtAi, books, settings));
     }
   }
 
-  const adminSource = path.join(root, "content", "admin");
-  const adminDest = path.join(publicDir, "admin");
-  fs.mkdirSync(adminDest, { recursive: true });
-  for (const name of ["index.html", "config.yml"]) {
-    fs.copyFileSync(path.join(adminSource, name), path.join(adminDest, name));
-  }
-
+  copyAdminAssets(root, books);
   return content;
 }

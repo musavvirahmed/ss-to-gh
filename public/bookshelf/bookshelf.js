@@ -1,5 +1,5 @@
-const shelf = document.querySelector(".books");
-if (shelf) {
+function initBookshelf(shelf, selected) {
+  if (!shelf) return;
   const volumes = [...shelf.querySelectorAll(".volume")];
   const stacked = matchMedia("(max-width: 767px)");
   let visible = volumes;
@@ -85,7 +85,7 @@ if (shelf) {
     }
   });
 
-  const initial = volumes.findIndex(volume => "#" + volume.id === location.hash);
+  const initial = volumes.findIndex(volume => selected ? volume.id === selected : "#" + volume.id === location.hash);
   shelf.classList.add("ready");
   if (volumes.length <= 13) {
     select(Math.max(initial, 0));
@@ -124,3 +124,5 @@ if (shelf) {
     showPage(Math.floor(Math.max(initial, 0) / size), Math.max(initial, 0));
   }
 }
+
+initBookshelf(document.querySelector(".books"));

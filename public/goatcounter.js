@@ -4,7 +4,7 @@
  * Counts only on Canonical hostname musavvir.info; skips /admin.
  */
 (function () {
-  if (location.hostname !== "musavvir.info") return;
+  if (parent !== window || location.hostname !== "musavvir.info") return;
   if (location.pathname === "/admin" || location.pathname.startsWith("/admin/")) {
     return;
   }

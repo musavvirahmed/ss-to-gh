@@ -53,8 +53,8 @@ No requests to Hardcover are needed in visitors’ browsers.
 An empty response, wrong account, unexpected privacy status, invalid record or
 failed build stops publication. Removing a book or making it private removes
 it at the next successful sync. Previous public versions remain in Git history.
-Unchanged snapshots skip publication. The Action commits only the shelf data
-and HTML. The existing Cloudflare Pages integration deploys main.
+Unchanged snapshots skip publication. The Action updates the shelf data, HTML,
+preview catalog and CMS title picker. The existing Cloudflare Pages integration deploys main.
 
 Run `python3 -B scripts/test_hardcover.py` with Pillow installed for offline
 fixture tests and `node --test scripts/bookshelf.test.mjs` for rendering tests.

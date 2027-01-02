@@ -38,7 +38,7 @@ jobs:
           PYTEST
           npm run apply-content
           node --test scripts/bookshelf.test.mjs
-          git restore -- content/bookshelf.json public/bookshelf/index.html
+          git restore -- content/bookshelf.json public/bookshelf/index.html public/admin/config.yml public/admin/catalog.json
       - name: Fetch public reading activity
         env:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
@@ -65,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- content/bookshelf.json public/bookshelf/index.html
+          git add -- content/bookshelf.json public/bookshelf/index.html public/admin/config.yml public/admin/catalog.json
           git diff --cached --check
           git commit -m "Sync public Hardcover shelf"
           git push origin "HEAD:$GITHUB_REF"

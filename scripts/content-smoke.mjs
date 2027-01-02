@@ -436,8 +436,8 @@ assert(
   "admin config must expose Browser tab title fields",
 );
 assert(
-  configText.includes("preview: false"),
-  "admin config must disable the preview pane",
+  configText.includes("live_preview: true") && configText.match(/preview_path:/g)?.length === 4 && !configText.includes("preview: false"),
+  "admin config must support all four live previews",
 );
 assert(
   !fs.readFileSync(adminIndex, "utf8").includes("goatcounter"),

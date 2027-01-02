@@ -12,9 +12,18 @@ Open [musavvir.info/admin](https://musavvir.info/admin/).
 2. Use a GitHub [personal access token](https://github.com/settings/tokens) with `repo` scope on `musavvirahmed/ss-to-gh`.
 3. Save. This commits the YAML in `content/` to `main`. Cloudflare rebuilds the site.
 
+All four entries in **Site content** show unsaved edits in the Preview pane.
+Select **Responsive Design Mode** next to Expand to switch between desktop,
+tablet and mobile layouts.
+
+In **Bookshelf**, edit the heading and introduction, toggle sections and dates,
+or select individual titles to hide. Hidden titles remain in the public catalog.
+Use Hardcover to change a book’s privacy or reading status. The weekly sync
+updates the catalog and title picker separately from your display settings.
+
 ## Or, edit via YAML files
 
-Edit [`site.yaml`](site.yaml), [`not-found.yaml`](not-found.yaml), or [`now-building.yaml`](now-building.yaml). Then:
+Edit [`site.yaml`](site.yaml), [`not-found.yaml`](not-found.yaml), [`now-building.yaml`](now-building.yaml), or [`bookshelf.yaml`](bookshelf.yaml). Then:
 
 ```bash
 npm test

@@ -19,10 +19,20 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(PUBLIC), **kwargs)
 
+    def end_headers(self):
+        # Match Pages for modules in Sveltia's sandboxed preview.
+        if self.path == "/interactive-profile-photo-bootstrap.js" or (
+            self.path.startswith("/admin/") and self.path.endswith((".mjs", ".json"))
+        ):
+            self.send_header("Access-Control-Allow-Origin", "*")
+        super().end_headers()
+
     def do_GET(self):
         parsed = urlparse(self.path)
         raw = unquote(parsed.path)
 
+        if raw == "/404":
+            self.path = "/404.html"
         if raw in ("/home", "/home/"):
             self.path = "/index.html"
             return super().do_GET()

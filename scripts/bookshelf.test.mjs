@@ -1,3 +1,4 @@
+import yaml from "yaml";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -13,8 +14,9 @@ const sample = {
 
 test("the built bookshelf links from the footer and uses the existing shell", () => {
   const snapshot = JSON.parse(read("content/bookshelf.json"));
+  const settings = yaml.parse(read("content/bookshelf.yaml"));
   const html = read("public/bookshelf/index.html");
-  assert.equal(html, renderBookshelf(ai, snapshot));
+  assert.equal(html, renderBookshelf(ai, snapshot, settings));
   assert.match(html, /name="robots" content="noindex"/);
   assert.match(html, /rel="canonical" href="https:\/\/musavvir.info\/bookshelf\/"/);
   assert.match(html, /data-profile-photo-slot/);
@@ -26,8 +28,11 @@ test("the built bookshelf links from the footer and uses the existing shell", ()
   for (const file of ["public/index.html", "public/404.html", "public/ai/index.html"]) {
     assert.ok(read(file).includes(footer));
   }
-  assert.equal(html.match(/class="book"/g)?.length ?? 0, snapshot.length);
-  for (const book of snapshot) assert.ok(html.includes('href="' + book.url + '"'));
+  for (const book of snapshot) {
+    const visible = !settings.hidden_books?.includes(book.url) &&
+      (book.finished === undefined ? settings.show_current !== false : settings.show_finished !== false);
+    assert.equal(html.includes('href="' + book.url + '"'), visible);
+  }
 });
 
 test("the shelf only uses the /ai type styles", () => {
@@ -80,4 +85,27 @@ test("Hardcover titles have safe links and stable IDs", () => {
   assert.match(page, /id="book-hc-test-title"/);
   assert.match(page, /Open on Hardcover in a new tab/);
   assert.throws(() => renderBookshelf(ai, [{ ...book, url: book.url + '" onclick="alert(1)' }]));
+});
+
+test("CMS shelf settings control headings, sections, dates and individual titles", () => {
+  const finished = { ...sample, url: sample.url + "2", finished: "2024-06-07" };
+  const page = settings => renderBookshelf(ai, [sample, finished], settings);
+  const html = page({ heading: "My & yours", intro: "**Hello**", show_dates: false });
+  assert.match(html, /My &amp; yours/);
+  assert.match(html, /<strong>Hello<\/strong>/);
+  assert.doesNotMatch(html, /Finished 7 June|aria-label="2024"/);
+  assert.match(html, /aria-label="Currently reading"/);
+  assert.doesNotMatch(page({ show_current: false }), /id="book-1"/);
+  assert.doesNotMatch(page({ show_finished: false }), /id="book-12"/);
+  assert.match(page({ hidden_books: [sample.url], show_finished: false }), /Nothing on the shelf/);
+});
+
+test("preview catalog and CMS title choices follow the Hardcover snapshot", () => {
+  const books = JSON.parse(read("content/bookshelf.json"));
+  const catalog = JSON.parse(read("public/admin/catalog.json"));
+  assert.deepEqual(catalog, books.map(({ cover, ...book }) => book));
+  const config = yaml.parse(read("public/admin/config.yml"));
+  const shelf = config.collections[0].files.find(file => file.name === "bookshelf");
+  assert.deepEqual(shelf.fields.find(field => field.name === "hidden_books").options,
+    books.map(({ title, url }) => ({ label: title, value: url })));
 });

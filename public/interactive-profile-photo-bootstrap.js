@@ -4,7 +4,7 @@
  * Static img paints first; module loads after idle on eligible desktops only.
  */
 const slot = document.querySelector("[data-profile-photo-slot]");
-if (!slot) {
+if (!slot || parent !== window) {
   // 404 and other routes — no slot, no fetch.
 } else if (
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&

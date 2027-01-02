@@ -17,6 +17,9 @@ backend:
 media_folder: public/assets
 public_folder: /assets
 
+editor:
+  live_preview: true
+
 collections:
   - name: site
     label: Site content
@@ -25,8 +28,7 @@ collections:
         name: site
         file: content/site.yaml
         format: yaml
-        editor:
-          preview: false
+        preview_path: /
         fields:
           - label: Browser tab title
             name: html_title
@@ -114,8 +116,7 @@ collections:
         name: not-found
         file: content/not-found.yaml
         format: yaml
-        editor:
-          preview: false
+        preview_path: /404
         fields:
           - label: Browser tab title
             name: html_title
@@ -138,8 +139,7 @@ collections:
         name: now-building
         file: content/now-building.yaml
         format: yaml
-        editor:
-          preview: false
+        preview_path: /ai/
         fields:
           - label: Browser tab title
             name: html_title
@@ -181,3 +181,23 @@ collections:
                 widget: string
                 required: false
                 hint: Used only when CTA link is set (e.g. View README on GitHub)
+      - label: Bookshelf
+        name: bookshelf
+        file: content/bookshelf.yaml
+        format: yaml
+        preview_path: /bookshelf/
+        fields:
+          - { label: Browser tab title, name: html_title, widget: string }
+          - { label: Text above heading, name: lead, widget: string, required: false }
+          - { label: Page heading, name: heading, widget: string }
+          - { label: Intro (optional), name: intro, widget: markdown, required: false }
+          - { label: Show currently reading, name: show_current, widget: boolean, default: true, required: false }
+          - { label: Show finished books, name: show_finished, widget: boolean, default: true, required: false }
+          - { label: Show finish dates, name: show_dates, widget: boolean, default: true, required: false }
+          - label: Hidden books
+            name: hidden_books
+            widget: select
+            multiple: true
+            required: false
+            hint: Choose titles to omit from this page. Manage books and reading progress on Hardcover. The public catalog refreshes weekly.
+            options: [] # Hardcover titles

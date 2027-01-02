@@ -17,6 +17,9 @@ backend:
 media_folder: public/assets
 public_folder: /assets
 
+editor:
+  live_preview: true
+
 collections:
   - name: site
     label: Site content
@@ -25,8 +28,7 @@ collections:
         name: site
         file: content/site.yaml
         format: yaml
-        editor:
-          preview: false
+        preview_path: /
         fields:
           - label: Browser tab title
             name: html_title
@@ -114,8 +116,7 @@ collections:
         name: not-found
         file: content/not-found.yaml
         format: yaml
-        editor:
-          preview: false
+        preview_path: /404
         fields:
           - label: Browser tab title
             name: html_title
@@ -138,8 +139,7 @@ collections:
         name: now-building
         file: content/now-building.yaml
         format: yaml
-        editor:
-          preview: false
+        preview_path: /ai/
         fields:
           - label: Browser tab title
             name: html_title
@@ -181,3 +181,23 @@ collections:
                 widget: string
                 required: false
                 hint: Used only when CTA link is set (e.g. View README on GitHub)
+      - label: Bookshelf
+        name: bookshelf
+        file: content/bookshelf.yaml
+        format: yaml
+        preview_path: /bookshelf/
+        fields:
+          - { label: Browser tab title, name: html_title, widget: string }
+          - { label: Text above heading, name: lead, widget: string, required: false }
+          - { label: Page heading, name: heading, widget: string }
+          - { label: Intro (optional), name: intro, widget: markdown, required: false }
+          - { label: Show currently reading, name: show_current, widget: boolean, default: true, required: false }
+          - { label: Show finished books, name: show_finished, widget: boolean, default: true, required: false }
+          - { label: Show finish dates, name: show_dates, widget: boolean, default: true, required: false }
+          - label: Hidden books
+            name: hidden_books
+            widget: select
+            multiple: true
+            required: false
+            hint: Choose titles to omit from this page. Manage books and reading progress on Hardcover. The public catalog refreshes weekly.
+            options: [{"label":"Econometrics For Dummies","value":"https://hardcover.app/books/econometrics-for-dummies"},{"label":"The Art of Clear Thinking: A Stealth Fighter Pilot's Timeless Rules for Making Tough Decisions","value":"https://hardcover.app/books/the-art-of-clear-thinking-a-stealth-fighter-pilots-timeless-rules-for-making-tough-decisions"},{"label":"Refactoring UI","value":"https://hardcover.app/books/refactoring-ui"},{"label":"Never Split the Difference: Negotiating As If Your Life Depended On It","value":"https://hardcover.app/books/never-split-the-difference"},{"label":"A Promised Land","value":"https://hardcover.app/books/a-promised-land"},{"label":"The Argumentative Indian: Writings on Indian History, Culture and Identity","value":"https://hardcover.app/books/the-argumentative-indian"},{"label":"Understanding Industrial Design: Principles for UX and Interaction Design","value":"https://hardcover.app/books/understanding-industrial-design"},{"label":"Kafka on the Shore","value":"https://hardcover.app/books/kafka-on-the-shore"},{"label":"Sprint: How to Solve Big Problems and Test New Ideas in Just Five Days","value":"https://hardcover.app/books/sprint-how-to-solve-big-problems-and-test-new-ideas-in-just-five-days"},{"label":"The Psychopath Test: A Journey Through the Madness Industry","value":"https://hardcover.app/books/the-psychopath-test"},{"label":"Design as Art","value":"https://hardcover.app/books/design-as-art"},{"label":"The Catcher in the Rye","value":"https://hardcover.app/books/the-catcher-in-the-rye"},{"label":"Flash Boys","value":"https://hardcover.app/books/flash-boys"}]
