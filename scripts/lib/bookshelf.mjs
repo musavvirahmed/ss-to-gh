@@ -102,5 +102,6 @@ export function renderBookshelf(aiHtml, books) {
             <span class="now-building-title-main">Bookshelf</span>
           </h1>
         </div>
-        ${renderShelf(books)}`);
+        ${renderShelf(books)}`)
+    .replace(/[ \t]+$/gm, "");
 }
