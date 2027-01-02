@@ -82,15 +82,17 @@ def colors(pair, cache):
         return {**book, **{k: previous[k] for k in ("cover", "accent", "ink")}}
     if url and re.fullmatch(r"https://assets\.hardcover\.app/[^\s]+", url):
         try:
-            with urlopen(url, timeout=12) as response:
+            request = Request(url, headers={"User-Agent": "musavvir.info bookshelf/1.0",
+                                            "Accept": "image/jpeg,image/png,image/webp,image/*"})
+            with urlopen(request, timeout=12) as response:
                 data = response.read(8_000_001)
             if len(data) <= 8_000_000:
                 with Image.open(BytesIO(data)) as image:
                     book["accent"], book["ink"] = accent(image)
                     book["cover"] = url
                     return book
-        except (URLError, OSError, ValueError, Image.DecompressionBombError):
-            print("Could not sample a cover. Will retry next sync.")
+        except (URLError, OSError, ValueError, Image.DecompressionBombError) as error:
+            print("Cover unavailable, retrying next sync:", getattr(error, "code", type(error).__name__))
     return {**book, **{k: previous[k] for k in ("cover", "accent", "ink") if k in previous}}
 
 
