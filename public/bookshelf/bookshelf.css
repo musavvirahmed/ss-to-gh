@@ -1,0 +1,155 @@
+/* Type comes from /ai. Keep the extra hit area local to this page. */
+.header .header-burger { display: none; }
+.header #site-title,
+footer.sections h4 a {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 48px;
+  align-items: center;
+  padding-inline: 8px;
+  margin-inline: -8px;
+}
+.header #site-title:hover { text-decoration: underline; }
+:is(a, button):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* One flat strip. Every text style comes from the existing /ai page. */
+.books {
+  --gap: clamp(6px, 2.5vw - 18px, 16px);
+  --cover: clamp(264px, calc(28vw + 48px), 328px);
+  --height: clamp(342px, 31vw, 416px);
+  min-width: 0;
+}
+.books > [role=group] { display: contents; }
+.books [hidden] { display: none !important; }
+.books :is(button, a) {
+  cursor: pointer;
+  touch-action: manipulation;
+  box-sizing: border-box;
+  width: 100%;
+  border: none;
+  text-align: left;
+  text-decoration: none;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: space-between;
+  align-items: center;
+  gap: 1.25rem 0.5rem;
+  padding: 1.25rem;
+  background: var(--color);
+  color: var(--ink) !important;
+  overflow-wrap: anywhere;
+}
+.books .book:is(:hover, :focus-visible) { color: var(--ink) !important; }
+.book > div { grid-column: 1 / -1; }
+.book .now-building-title-main {
+  margin: 0 0 0.65rem;
+  text-wrap: balance;
+  color: var(--ink);
+}
+.book .now-building-title-lead,
+.book .now-building-card-p { color: var(--ink); }
+.book:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+.books:not(.ready) .volume { margin-bottom: 1rem; }
+
+.books.ready {
+  display: flex;
+  gap: var(--gap);
+}
+.volume {
+  --color: #f4f3ef;
+  --ink: black;
+  min-width: 0;
+}
+.books .volume button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  background: var(--color);
+  color: var(--ink);
+}
+.books button .now-building-card-p { color: var(--ink); }
+.books button .now-building-title-lead { color: var(--ink); }
+
+@media (min-width: 768px) {
+  [data-bookshelf] .books.ready {
+    grid-column: 2 / -2;
+    margin-right: calc(var(--grid-gutter) - 6px);
+    overflow-x: auto;
+    padding: 6px;
+    margin-left: -6px;
+    scrollbar-width: thin;
+    scrollbar-color: #777 transparent;
+  }
+  .ready .volume {
+    scroll-margin: 6px;
+    flex: 1 0 44px;
+    max-width: 76px;
+    height: var(--height);
+    overflow: clip;
+  }
+  .ready .volume[data-open] {
+    flex: 0 0 var(--cover);
+    max-width: var(--cover);
+  }
+  .volume button {
+    writing-mode: vertical-rl;
+    height: 100%;
+  }
+  .ready .book {
+    width: var(--cover);
+    height: 100%;
+  }
+  .ready .volume:has(:focus-visible) {
+    outline: 2px solid white;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ready .volume { transition: flex-basis 300ms ease, flex-grow 300ms ease, max-width 300ms ease; }
+    .ready .book > * { animation: reveal 280ms ease; }
+    @keyframes reveal {
+      0%, 45% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .volume :is(button, a) { transition: background-color 160ms ease; }
+    .book svg { transition: transform 160ms ease; }
+  }
+}
+
+@media (max-width: 767px) {
+  .books { margin-right: var(--grid-gutter); }
+  .books.ready { flex-direction: column; gap: 8px; }
+  .ready .volume { scroll-margin-block: 8px; }
+  .books .volume button {
+    padding: .8rem 1rem;
+    min-height: 52px;
+  }
+  .ready .book { min-height: 12rem; }
+}
+
+.book > svg { grid-column: 2; justify-self: end; }
+[data-bookshelf] .shelf-pages {
+  display: flex;
+  align-items: center;
+  grid-column: 2 / -2;
+  margin: 0 var(--grid-gutter) 1rem 0;
+}
+.shelf-pages .now-building-card-p { margin: 0; color: white; }
+.shelf-pages :is(button, select) {
+  cursor: pointer;
+  min-height: 48px;
+  min-width: 48px;
+  border: none;
+  background: black;
+}
+.shelf-pages select.now-building-card-p { margin-right: auto; max-width: 43%; }
+.shelf-pages button:disabled { opacity: .4; cursor: default; }
+.shelf-pages button:enabled:hover { background: #333; }
+.shelf-pages span { white-space: nowrap; }

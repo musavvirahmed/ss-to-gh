@@ -27,6 +27,8 @@ bio:
       href: https://adplist.org/mentors/musavvir-ahmed
       color: darkAccent
 footer_links:
+  - label: Bookshelf
+    href: /bookshelf/
   - label: Behance
     href: https://www.behance.net/musavvir
   - label: Dribbble

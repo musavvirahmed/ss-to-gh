@@ -3,6 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
 import yaml from "yaml";
+import { applyHtmlTitle, escapeAttr, escapeHtml } from "./html.mjs";
+import { renderBookshelf } from "./bookshelf.mjs";
+
+export { applyHtmlTitle, escapeAttr, escapeHtml } from "./html.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const CONTENT_FILE = path.join(ROOT, "content", "site.yaml");
@@ -26,18 +30,6 @@ const HIGHLIGHT_ATTR_IDS = {
   "underline-link": "5b2cbb39-e010-44fa-8b48-321bcb15de97",
   "underline-link-white": "c8e4a1f2-3b5d-4e6a-9c0d-1f2a3b4c5d6e",
 };
-
-export function escapeHtml(text) {
-  return String(text)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-export function escapeAttr(text) {
-  return escapeHtml(text).replaceAll("'", "&#39;");
-}
 
 function normalizeSiteContent(data) {
   if (typeof data.avatar === "string" && data.avatar.startsWith("/")) {
@@ -353,26 +345,6 @@ export function applyAvatar(html, avatarPath) {
   );
 }
 
-/** Browser tab title + matching Open Graph / Twitter / schema name meta. */
-export function applyHtmlTitle(html, title) {
-  const text = escapeHtml(title);
-  const attr = escapeAttr(title);
-  return html
-    .replace(/<title>[^<]*<\/title>/, `<title>${text}</title>`)
-    .replace(
-      /(<meta\s+property="og:title"\s+content=")[^"]*(")/,
-      `$1${attr}$2`,
-    )
-    .replace(
-      /(<meta\s+name="twitter:title"\s+content=")[^"]*(")/,
-      `$1${attr}$2`,
-    )
-    .replace(
-      /(<meta\s+itemprop="name"\s+content=")[^"]*(")/,
-      `$1${attr}$2`,
-    );
-}
-
 export function applyContentToHtml(
   html,
   content,
@@ -445,15 +417,20 @@ export function applyContent({ root = ROOT } = {}) {
   const aiPath = path.join(publicDir, AI_HTML_TARGET);
   if (fs.existsSync(aiPath)) {
     const aiHtml = fs.readFileSync(aiPath, "utf8");
-    fs.writeFileSync(
-      aiPath,
-      applyContentToHtml(aiHtml, content, {
-        includeNowBuilding: true,
-        // Avatar path from Site content so /admin avatar edits update /ai too.
-        includeAvatar: true,
-        htmlTitle: content.now_building.html_title,
-      }),
-    );
+    const builtAi = applyContentToHtml(aiHtml, content, {
+      includeNowBuilding: true,
+      includeAvatar: true,
+      htmlTitle: content.now_building.html_title,
+    });
+    fs.writeFileSync(aiPath, builtAi);
+
+    const shelfFile = path.join(root, "content", "bookshelf.json");
+    if (fs.existsSync(shelfFile)) {
+      const books = JSON.parse(fs.readFileSync(shelfFile, "utf8"));
+      const shelfDir = path.join(publicDir, "bookshelf");
+      fs.mkdirSync(shelfDir, { recursive: true });
+      fs.writeFileSync(path.join(shelfDir, "index.html"), renderBookshelf(builtAi, books));
+    }
   }
 
   const adminSource = path.join(root, "content", "admin");

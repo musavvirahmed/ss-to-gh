@@ -36,3 +36,25 @@ npm run serve:public
 ```
 
 After you change slot structure in the HTML, run `npm run init-content-slots`, then apply content again.
+
+## Refreshing the bookshelf
+
+The Sync bookshelf GitHub Action runs at 05:17 and 17:17 UTC and supports
+manual runs on main. Set the repository Actions secret `HARDCOVER_TOKEN`
+from https://hardcover.app/account/api. Replace it if it expires or is revoked.
+The token belongs only in GitHub Secrets.
+
+The script accepts @musavvir’s public currently reading and finished books.
+Hardcover replaces the initial Goodreads snapshot on the first successful sync.
+Reading dates come from the most recent completed read. A missing date stays
+blank. Only selected metadata, cover references and sampled colours are saved.
+No requests to Hardcover are needed in visitors’ browsers.
+
+An empty response, wrong account, unexpected privacy status, invalid record or
+failed build stops publication. Removing a book or making it private removes
+it at the next successful sync. Previous public versions remain in Git history.
+Unchanged snapshots skip publication. The Action commits only the shelf data
+and HTML. The existing Cloudflare Pages integration deploys main.
+
+Run `python3 -B scripts/test_hardcover.py` with Pillow installed for offline
+fixture tests and `node --test scripts/bookshelf.test.mjs` for rendering tests.

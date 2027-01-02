@@ -1,0 +1,93 @@
+[
+  {
+    "title": "Econometrics for Dummies",
+    "author": "Roberto Pedace",
+    "url": "https://www.goodreads.com/book/show/17219681-econometrics-for-dummies",
+    "accent": "#fdf202"
+  },
+  {
+    "title": "The Art of Clear Thinking: A Stealth Fighter Pilot's Timeless Rules for Making Tough Decisions",
+    "author": "Hasard Lee",
+    "url": "https://www.goodreads.com/book/show/61885108-the-art-of-clear-thinking",
+    "finished": "2025-05-31",
+    "accent": "#fff7eb",
+    "ink": "#155591"
+  },
+  {
+    "title": "Refactoring UI",
+    "author": "Adam Wathan",
+    "url": "https://www.goodreads.com/book/show/43190966-refactoring-ui",
+    "finished": "2024-12-13",
+    "accent": "#1a222d"
+  },
+  {
+    "title": "Never Split the Difference: Negotiating As If Your Life Depended On It",
+    "author": "Chris Voss",
+    "url": "https://www.goodreads.com/book/show/26156469-never-split-the-difference",
+    "finished": "2024-12-13",
+    "accent": "#f6c205"
+  },
+  {
+    "title": "A Promised Land",
+    "author": "Barack Obama",
+    "url": "https://www.goodreads.com/book/show/55361205-a-promised-land",
+    "finished": "2020-12-28",
+    "accent": "#252621"
+  },
+  {
+    "title": "The Argumentative Indian: Writings on Indian History, Culture and Identity",
+    "author": "Amartya Sen",
+    "url": "https://www.goodreads.com/book/show/10310.The_Argumentative_Indian",
+    "finished": "2019-06-11",
+    "accent": "#b3212a"
+  },
+  {
+    "title": "Understanding Industrial Design: Principles for UX and Interaction Design",
+    "author": "Simon King",
+    "url": "https://www.goodreads.com/book/show/26232384-understanding-industrial-design",
+    "finished": "2018-06-05",
+    "accent": "#7473a6"
+  },
+  {
+    "title": "Kafka on the Shore",
+    "author": "Haruki Murakami",
+    "url": "https://www.goodreads.com/book/show/4929.Kafka_on_the_Shore",
+    "finished": "2016-12-23",
+    "accent": "#4958ac"
+  },
+  {
+    "title": "Sprint: How to Solve Big Problems and Test New Ideas in Just Five Days",
+    "author": "Jake Knapp",
+    "url": "https://www.goodreads.com/book/show/25814544-sprint",
+    "finished": "2016-07-27",
+    "accent": "#15b9dc"
+  },
+  {
+    "title": "The Psychopath Test: A Journey Through the Madness Industry",
+    "author": "Jon Ronson",
+    "url": "https://www.goodreads.com/book/show/12391521-the-psychopath-test",
+    "finished": "2015-10-31",
+    "accent": "#f8ee32"
+  },
+  {
+    "title": "Design as Art",
+    "author": "Bruno Munari",
+    "url": "https://www.goodreads.com/book/show/6095883-design-as-art",
+    "finished": "2015-09-30",
+    "accent": "#ffffff"
+  },
+  {
+    "title": "Flash Boys",
+    "author": "Michael Lewis",
+    "url": "https://www.goodreads.com/book/show/20604826-flash-boys",
+    "finished": null,
+    "accent": "#ee1b2c"
+  },
+  {
+    "title": "The Catcher in the Rye",
+    "author": "J.D. Salinger",
+    "url": "https://www.goodreads.com/book/show/5107.The_Catcher_in_the_Rye",
+    "finished": null,
+    "accent": "#e6561a"
+  }
+]

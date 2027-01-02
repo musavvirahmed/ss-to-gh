@@ -2,7 +2,7 @@
 
 This folder holds GitHub Actions workflows. Each YAML file is one workflow.
 
-A workflow runs checks. It does not publish the site. Cloudflare Pages publishes `public/` after a merge to `main`.
+Cloudflare Pages publishes `public/` after pushes to `main`. The scheduled bookshelf workflow commits validated reading updates. See [the sync instructions](../../scripts/README.md#refreshing-the-bookshelf).
 
 ## content-smoke.yml
 
