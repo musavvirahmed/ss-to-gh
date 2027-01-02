@@ -34,6 +34,7 @@ footer_links:
   - label: Dribbble
     href: https://dribbble.com/musavvir
   - label: Résumé
+    visible: false
     href: /s/musa-resume-2026.pdf
   - label: Linkedin
     href: https://www.linkedin.com/in/musavvirinfo/

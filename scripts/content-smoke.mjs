@@ -144,7 +144,7 @@ for (const name of HTML_TARGETS) {
     !html.includes("<!-- content:avatar -->"),
     `${name}: avatar attributes must not contain slot markers`,
   );
-  for (const link of content.footer_links) {
+  for (const link of content.footer_links.filter(link => link.visible !== false)) {
     assert(html.includes(link.label), `${name}: missing footer label ${link.label}`);
     const href = /résumé|resume/i.test(link.label) ? content.resume_pdf : link.href;
     assert(
@@ -157,6 +157,7 @@ for (const name of HTML_TARGETS) {
     `${name}: missing content-footer-links nav`,
   );
   assert(
+    content.footer_links.every(link => link.visible === false) ||
     html.includes('class="content-footer-link"') ||
       html.includes('class="content-footer-link-flex"'),
     `${name}: missing content-footer-link class on footer items`,
@@ -198,14 +199,13 @@ assert(
   notFoundHtml.includes('src="/goatcounter.js"'),
   "404.html: missing Visit counter wrapper script",
 );
-assert(
-  indexHtml.includes('data-goatcounter-click="resume"'),
-  "index.html: Résumé footer must send GoatCounter event",
-);
-assert(
-  notFoundHtml.includes('data-goatcounter-click="resume"'),
-  "404.html: Résumé footer must send GoatCounter event",
-);
+const resumeShown = content.footer_links.some(link =>
+  link.visible !== false && /résumé|resume/i.test(link.label));
+for (const html of [indexHtml, notFoundHtml]) {
+  const footer = html.split('id="content-footer-links"')[1].split("</nav>")[0];
+  assert(footer.includes('data-goatcounter-click="resume"') === resumeShown,
+    "Résumé event must follow footer visibility");
+}
 assert(
   indexHtml.includes(`<title>${content.html_title}</title>`),
   "index.html: missing html_title in <title>",
@@ -294,7 +294,7 @@ assert(
   aiHtml.includes(`src="${content.avatar}"`),
   "ai/index.html: avatar img must use Site content avatar path",
 );
-for (const link of content.footer_links) {
+for (const link of content.footer_links.filter(link => link.visible !== false)) {
   assert(aiHtml.includes(link.label), `ai/index.html: missing footer label ${link.label}`);
 }
 assert(

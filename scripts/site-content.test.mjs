@@ -14,6 +14,7 @@ import {
   loadValidatedSiteContent,
   normalizeNowBuilding,
   renderBio,
+  renderFooterLinks,
   renderMarkdownInline,
   renderNowBuildingCards,
   validateSiteContent,
@@ -261,4 +262,18 @@ test("empty card CTA is omitted after normalize and bake", () => {
   assert.match(aiHtml, /€132\/year/);
   assert.doesNotMatch(aiHtml, /View README on GitHub/);
   assert.doesNotMatch(aiHtml, /cta_href|cta_label/);
+});
+
+test("footer visibility preserves links and chooses layout by visible count", () => {
+  const links = ["Bookshelf", "Behance", "Dribbble", "Résumé", "Linkedin"]
+    .map(label => ({ label, href: "/" + label }));
+  links[3].visible = false;
+  const four = renderFooterLinks(links);
+  assert.doesNotMatch(four, /Résumé|--flex/);
+  assert.equal(four.match(/<h4 /g).length, 4);
+  links[3].visible = true;
+  const five = renderFooterLinks(links);
+  assert.match(five, /content-footer-links--flex/);
+  assert.match(five, /data-goatcounter-click="resume"/);
+  assert.ok(five.indexOf("Résumé") < five.indexOf("Linkedin"));
 });

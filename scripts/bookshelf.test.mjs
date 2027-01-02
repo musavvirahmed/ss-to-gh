@@ -22,8 +22,9 @@ test("the built bookshelf links from the footer and uses the existing shell", ()
   assert.match(html, /bookshelf\/bookshelf.js/);
   assert.doesNotMatch(html, /shelf-controls|book-details/);
   assert.doesNotMatch(html, /now-building-cards|Building with AI @/);
+  const footer = html.match(/<nav id="content-footer-links"[^]*?<\/nav>/)[0];
   for (const file of ["public/index.html", "public/404.html", "public/ai/index.html"]) {
-    assert.match(read(file), /aria-label="Footer">\s*<h4[^>]*><a href="\/bookshelf\/"/);
+    assert.ok(read(file).includes(footer));
   }
   assert.equal(html.match(/class="book"/g)?.length ?? 0, snapshot.length);
   for (const book of snapshot) assert.ok(html.includes('href="' + book.url + '"'));

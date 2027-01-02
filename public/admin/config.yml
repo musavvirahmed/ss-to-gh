@@ -97,6 +97,12 @@ collections:
             label_singular: footer link
             summary: "{{fields.label}}"
             fields:
+              - label: Show in footer
+                name: visible
+                widget: boolean
+                required: false
+                default: true
+                hint: Turn off to hide this link without deleting it.
               - label: Link text
                 name: label
                 widget: string

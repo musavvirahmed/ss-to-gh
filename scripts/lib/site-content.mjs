@@ -257,7 +257,8 @@ export function syncResumeFooterLinks(footerLinks, resumePdf) {
   });
 }
 
-export function renderFooterLinks(footerLinks) {
+export function renderFooterLinks(links) {
+  const footerLinks = links.filter(link => link.visible !== false);
   const gridClass =
     footerLinks.length === 4 ? "content-footer-link" : "content-footer-link-flex";
   const items = footerLinks
